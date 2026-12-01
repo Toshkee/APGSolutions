@@ -306,27 +306,17 @@ export const team = {
   lead: "Reclutadores reales en Nashville que contestan el teléfono, no un centro de llamadas.",
   previewCta: "Más sobre APG →",
   members: [
-    {
-      name: "Jordan Hayes",
-      role: "Fundador y CEO",
-      bio: "Pasó una década del lado de los transportistas antes de fundar APG para cambiar la forma en que se contrata a los conductores.",
-    },
-    {
-      name: "Marcus Reed",
-      role: "Director de reclutamiento",
-      bio: "Dirige el equipo de reclutamiento y sabe qué hace que un conductor se quede más allá de la segunda semana.",
-    },
-    {
-      name: "Alicia Moore",
-      role: "Gerente de atención a transportistas",
-      bio: "Su contacto principal: conoce sus rutas, su equipo y sus criterios de contratación.",
-    },
-    {
-      name: "Tyler Brooks",
-      role: "Reclutador sénior de conductores",
-      bio: "Habla con conductores todos los días y los conecta con empleos que les dan el tiempo en casa que buscan.",
-    },
-  ] as { name: string; role: string; bio: string; photo?: string }[],
+    { name: "Michael Anderson", role: "Fundador", photo: "/team/michael-anderson.jpg" },
+    { name: "Alex Moore", role: "Reclutador", photo: "/team/alex-moore.jpg" },
+    { name: "Trevor Anderson", role: "Reclutador sénior", photo: "/team/trevor-anderson.jpg" },
+    { name: "Jesse Anderson", role: "Reclutador", photo: "/team/jesse-anderson.jpg" },
+    { name: "Brittney Holloway", role: "Reclutadora sénior", photo: "/team/brittney-holloway.jpg" },
+    { name: "Peter Davidson", role: "Director de relaciones con transportistas", photo: "/team/peter-davidson.jpg" },
+    { name: "Alicia Moore", role: "Gerente de atención a transportistas", photo: "/team/alicia-moore.jpg" },
+    { name: "Emma Hayes", role: "Marketing digital", photo: "/team/emma-hayes.jpg" },
+    { name: "Morgan Brooks", role: "Marketing digital", photo: "/team/morgan-brooks.jpg" },
+    { name: "George Crawford", role: "Director financiero", photo: "/team/george-crawford.jpg" },
+  ] as { name: string; role: string; bio?: string; photo?: string }[],
 };
 
 export const notFound = {

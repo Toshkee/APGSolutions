@@ -313,11 +313,17 @@ export const team = {
   lead: "Real recruiters in Nashville who pick up the phone, not a call center.",
   previewCta: "More about APG →",
   members: [
-    { name: "Jordan Hayes", role: "Founder & CEO", bio: "Spent a decade on the carrier side before starting APG to fix how drivers get hired." },
-    { name: "Marcus Reed", role: "Head of Recruiting", bio: "Runs the recruiting desk and knows what makes a driver stay past week two." },
-    { name: "Alicia Moore", role: "Carrier Success Manager", bio: "Your main contact: learns your lanes, equipment and hiring criteria." },
-    { name: "Tyler Brooks", role: "Senior Driver Recruiter", bio: "Talks with drivers every day and matches them to jobs that fit their home time." },
-  ] as { name: string; role: string; bio: string; photo?: string }[],
+    { name: "Michael Anderson", role: "Founder", photo: "/team/michael-anderson.jpg" },
+    { name: "Alex Moore", role: "Recruiter", photo: "/team/alex-moore.jpg" },
+    { name: "Trevor Anderson", role: "Senior Recruiter", photo: "/team/trevor-anderson.jpg" },
+    { name: "Jesse Anderson", role: "Recruiter", photo: "/team/jesse-anderson.jpg" },
+    { name: "Brittney Holloway", role: "Senior Recruiter", photo: "/team/brittney-holloway.jpg" },
+    { name: "Peter Davidson", role: "Head of Carrier Relations", photo: "/team/peter-davidson.jpg" },
+    { name: "Alicia Moore", role: "Carrier Success Manager", photo: "/team/alicia-moore.jpg" },
+    { name: "Emma Hayes", role: "Digital Marketing", photo: "/team/emma-hayes.jpg" },
+    { name: "Morgan Brooks", role: "Digital Marketing", photo: "/team/morgan-brooks.jpg" },
+    { name: "George Crawford", role: "CFO", photo: "/team/george-crawford.jpg" },
+  ] as { name: string; role: string; bio?: string; photo?: string }[],
 };
 
 // 404 page

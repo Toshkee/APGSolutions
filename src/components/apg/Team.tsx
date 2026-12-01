@@ -28,8 +28,8 @@ function MemberCard({ m, withBio }: { m: Member; withBio: boolean }) {
             src={m.photo}
             alt={m.name}
             fill
-            sizes="(width >= 64rem) 280px, 50vw"
-            className="object-cover transition-transform duration-500 group-hover:scale-105"
+            sizes="(width >= 64rem) 240px, 50vw"
+            className="object-cover object-[center_25%] transition-transform duration-500 group-hover:scale-105"
           />
         ) : (
           // Initials until real photos arrive
@@ -64,7 +64,7 @@ export function Team({ variant, lang, t: team }: { variant: "preview" | "full"; 
             </Link>
           )}
         </Reveal>
-        <ul className={`mt-8 grid gap-3.5 lg:mt-14 lg:grid-cols-4 lg:gap-7 ${full ? "sm:grid-cols-2" : "grid-cols-2"}`}>
+        <ul className={`mt-8 grid gap-3.5 lg:mt-14 lg:grid-cols-5 lg:gap-6 ${full ? "sm:grid-cols-2" : "grid-cols-2"}`}>
           {team.members.map((m, i) => (
             <li key={m.name}>
               <Reveal delay={0.05 * i} className="h-full">
