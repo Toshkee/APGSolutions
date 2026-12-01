@@ -18,8 +18,8 @@ export const hours = "Lun. a vie., de 8\u00a0a.\u00a0m. a 6\u00a0p.\u00a0m., hor
 export const navLinks = [
   // "Empresas y conductores" is too wide for the desktop nav next to the other Spanish labels
   { label: "Soluciones", href: "/#solutions" },
-  { label: "Cómo funciona", href: "/#how-it-works" },
   { label: "Precios", href: "/#pricing" },
+  { label: "Solicitud", href: "/intake" },
   { label: "Nosotros", href: "/about" },
   { label: "Preguntas", href: "/#faq" },
 ];
@@ -44,14 +44,12 @@ export const hero = {
   lead: "APG Solutions conecta a empresas de transporte con conductores CDL preseleccionados y listos para la carretera. Sin anticipos ni cuotas mensuales: solo conductores calificados que se presentan a trabajar y se quedan.",
   leadShort: "APG Solutions conecta a empresas de transporte con conductores CDL preseleccionados y listos para la carretera. Sin anticipos ni cuotas mensuales.",
   trust: ["$0 por adelantado", "Sin contratos largos", "Pagos según la retención"],
-  ctaCarrier: "Buscar conductores →",
-  ctaDriver: "Postularme a un empleo",
 };
 
 export const stats = {
   label: "APG Solutions en cifras",
   items: [
-    { value: "2,500+", label: "Conductores CDL colocados", labelShort: "Conductores colocados" },
+    { value: "3,500+", label: "Conductores CDL colocados", labelShort: "Conductores colocados" },
     { value: "48", label: "Estados cubiertos en todo el país", labelShort: "Estados cubiertos" },
     { value: "72 h", label: "Tiempo promedio hasta el primer candidato", labelShort: "Hasta el primer candidato" },
     { value: "$0", label: "Anticipo o cuota mensual", labelShort: "Anticipo" },
@@ -62,7 +60,7 @@ export const problem = {
   title: "Los asientos vacíos le cuestan dinero todos los días.",
   lead: "Cada camión estacionado es dinero que se pierde. Los reclutadores tradicionales le cobran aunque no den resultados. Nosotros, no.",
   pains: [
-    { title: "Camiones parados", text: "Un camión sin conductor le cuesta cientos de dólares al día en cargas perdidas y costos fijos." },
+    { title: "Camiones parados", text: "Camiones sin conductor que le cuestan cientos de dólares al día en cargas perdidas y costos fijos." },
     { title: "Candidatos no calificados", text: "Montones de currículums que no cumplen sus requisitos de experiencia, MVR o equipo." },
     { title: "Anticipos costosos", text: "Cuotas mensuales que se siguen cobrando mucho después de que dejan de llegar los resultados." },
     { title: "Rotación constante", text: "Conductores que renuncian en la segunda semana, cuando usted ya pagó por la contratación." },
@@ -174,30 +172,27 @@ export const faq = {
   items: [
     {
       q: "¿Cómo funciona el reclutamiento con pago por conductor?",
-      a: "Usted nos dice a quién necesita, nosotros buscamos y evaluamos a los candidatos, y usted solo paga una tarifa fija cuando un conductor que contrató empieza a trabajar.",
-    },
-    {
-      q: "¿Qué pasa si un conductor no se queda?",
-      a: "La tarifa está vinculada a etapas de retención acordadas desde el principio, así que usted tiene protección si una colocación no funciona.",
+      a: "Nuestro proceso de reclutamiento es sencillo. Primero, usted llena nuestro formulario de admisión. Si busca contratar conductores, llene el formulario “Busco conductores”. Si es conductor, complete el formulario “Busco empleo”. Después, revisamos su información e identificamos las mejores oportunidades que tenemos disponibles para usted. Luego, un miembro del equipo de APG se comunicará con usted en un plazo de 72 horas con opciones que se ajusten a sus necesidades. A partir de ahí, coordinamos las presentaciones, ayudamos a avanzar el proceso de contratación y seguimos involucrados hasta que encuentre la opción adecuada. Lo acompañamos en cada paso hasta conseguirle la persona o el empleo que busca.",
     },
     { q: "¿Quién toma la decisión final de contratación?", a: "Usted. Le presentamos candidatos calificados; usted los entrevista y decide." },
     {
       q: "¿De verdad es gratis para los conductores?",
-      a: "Sí. Los conductores nunca pagan por postularse ni por obtener empleo. Las empresas de transporte cubren la tarifa de reclutamiento.",
+      a: "¡Sí! Nuestros conductores no pagan ninguna tarifa de solicitud ni de colocación. Las empresas de transporte cubren la tarifa de reclutamiento una vez que el conductor es colocado.",
     },
-    { q: "¿Qué tan rápido puedo recibir candidatos?", a: "La mayoría de las empresas de transporte recibe sus primeros candidatos calificados en un plazo de 72 horas." },
+    { q: "¿Qué tan rápido puedo recibir candidatos?", a: "En cuanto recibimos su formulario de admisión, empezamos de inmediato a buscar conductores que cumplan con sus necesidades. Nos comunicaremos con usted en un plazo de 72 horas con una lista de candidatos calificados para que los revise y evalúe." },
     { q: "¿En qué estados trabajan?", a: "Reclutamos conductores CDL en los 48 estados contiguos." },
   ],
 };
 
 export const cta = {
   title: "¿Quiere llenar sus asientos vacíos?",
+  titleDriver: "¿Quiere encontrar una nueva oportunidad?",
   lead: "Solicite hoy su evaluación gratuita, sin compromiso.",
   leadShort: "Evaluación gratuita, sin compromiso.",
   checks: ["Evaluación gratuita, sin compromiso", "Candidatos en su bandeja de entrada en 72 horas", "Usted solo paga cuando un conductor empieza"],
   call: "¿Prefiere hablar? Llame al",
   form: {
-    title: "Reciba opciones en 48 horas",
+    title: "Empiece aquí",
     lead: "Cuéntenos quién es. Toma menos de 2 minutos.",
     privacy: "Nunca vendemos su información.",
     privacyLink: "Política de privacidad",
@@ -223,6 +218,18 @@ export const cta = {
           { value: "1 – 2 years", label: "1 – 2 años" },
           { value: "3 – 5 years", label: "3 – 5 años" },
           { value: "5+ years", label: "Más de 5 años" },
+        ],
+      },
+      trailer: {
+        label: "Tipo de remolque",
+        placeholder: "Seleccione",
+        options: [
+          { value: "Dry van", label: "Caja seca (dry van)" },
+          { value: "Flatbed", label: "Plataforma (flatbed)" },
+          { value: "Reefer", label: "Refrigerado (reefer)" },
+          { value: "RGN", label: "Cama baja (RGN)" },
+          { value: "Tanker", label: "Cisterna (tanker)" },
+          { value: "Other", label: "Otro" },
         ],
       },
       email: { label: "Correo electrónico", placeholder: "nombre@correo.com" },
@@ -261,7 +268,6 @@ export const footer = {
       links: [
         { label: "Buscar conductores", href: "/#get-started" },
         { label: "Precios", href: "/#pricing" },
-        { label: "Cómo funciona", href: "/#how-it-works" },
         { label: "Evaluación gratuita", href: "/#get-started", desktopOnly: true },
       ],
     },
@@ -281,7 +287,7 @@ export const footer = {
         { label: "Sobre nosotros", href: "/about" },
         { label: "Preguntas frecuentes", href: "/#faq" },
         { label: "Contacto", href: "/#get-started" },
-        { label: "Nuestro equipo", href: "/about#team" },
+        { label: "Nuestro equipo", href: "/#team" },
       ],
     },
   ],
@@ -343,9 +349,16 @@ export const about = {
   story: {
     title: "Reclutamiento que funciona como el transporte de carga.",
     paragraphs: [
-      "Fundamos APG Solutions después de ver a transportistas pagar grandes anticipos a reclutadores que nunca cubrieron una vacante. El transporte de carga vive de resultados, y nuestros precios también: una tarifa fija por conductor, vinculada al tiempo que se queda.",
-      "Nuestro equipo trabaja desde Nashville y habla con conductores todos los días. Conocemos a fondo las rutas, el tipo de equipo y la cultura de su empresa, y le enviamos personas que encajan, no un montón de currículums.",
+      "Vimos a transportistas pagar grandes anticipos a reclutadores que nunca cubrieron una vacante, mientras conductores calificados batallaban para encontrar oportunidades, y decidimos cerrar esa brecha. En APG Solutions creamos una plataforma que vincula el pago directamente con las colocaciones exitosas. Hasta que el transportista recibe un conductor, no se cobra nada.",
+      "Somos una empresa familiar con sede en Nashville, y nuestro modelo se basa en una comunicación constante y atenta. En cuanto usted llena nuestro formulario de admisión, nos ponemos manos a la obra para entender sus necesidades y qué conductores o transportistas son los más adecuados para cubrirlas. Una vez que tenemos claros sus objetivos, empezamos la búsqueda. No toleramos conductas groseras ni poco profesionales, y hemos creado un riguroso proceso de verificación para asegurarnos de que los conductores y transportistas que le presentamos sean calificados, confiables y seguros.",
+      "Desde que fundamos APG Solutions en 2021, hemos colocado con éxito a 3,500 conductores con más de 80 transportistas en todo el país. Lo que nos distingue es que los conductores que colocamos tienen una rotación muy baja. Para los transportistas, eso significa que, una vez que reciben un conductor, pueden confiar en que se va a quedar. Para los conductores, significa que, al colocarse con un transportista, ocupan un asiento pensado para el largo plazo.",
+      "Únase a la creciente red de transportistas que dejaron de pagar por asientos vacíos y empezaron a llenarlos con conductores que se quedan.",
     ],
   },
   photoAlt: "Camión de carga en una autopista al atardecer",
+};
+
+export const intake = {
+  metaTitle: "Solicitud",
+  metaDescription: "¿Busca conductores CDL o su próximo empleo como conductor? Llene la solicitud de APG Solutions y un reclutador se comunicará con usted.",
 };

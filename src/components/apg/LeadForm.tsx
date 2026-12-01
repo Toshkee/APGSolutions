@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useEffect, useState } from "react";
+import { useActionState, useEffect, useId } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import Link from "next/link";
 import { submitLead, type LeadState, type LeadType } from "@/app/actions";
@@ -24,11 +24,13 @@ type FieldProps = {
   autoComplete?: string;
   options?: { value: string; label: string }[];
   state: LeadState;
+  // The form appears twice on the home page (hero and bottom), so ids need a per-form prefix
+  idPrefix: string;
 };
 
-function Field({ name, label, placeholder, type = "text", autoComplete, options, state }: FieldProps) {
+function Field({ name, label, placeholder, type = "text", autoComplete, options, state, idPrefix }: FieldProps) {
   const error = state.errors?.[name];
-  const id = `lead-${name}`;
+  const id = `${idPrefix}-${name}`;
   return (
     <div className="flex min-w-0 flex-1 flex-col gap-1.5">
       <label htmlFor={id} className="text-[13px] font-semibold text-label">
@@ -84,9 +86,17 @@ function Field({ name, label, placeholder, type = "text", autoComplete, options,
   );
 }
 
-export function LeadForm({ lang, t }: { lang: Locale; t: Dictionary["cta"]["form"] }) {
+type LeadFormProps = {
+  lang: Locale;
+  t: Dictionary["cta"]["form"];
+  // The tab is kept in Cta so the section heading can follow it
+  type: LeadType;
+  setType: (type: LeadType) => void;
+};
+
+export function LeadForm({ lang, t, type, setType }: LeadFormProps) {
   const f = t.fields;
-  const [type, setType] = useState<LeadType>("carrier");
+  const uid = useId();
   const [state, formAction, pending] = useActionState(submitLead, initial);
 
   // "#apply" links open the driver tab, "#get-started" the carrier tab (also when arriving from another page)
@@ -98,7 +108,7 @@ export function LeadForm({ lang, t }: { lang: Locale; t: Dictionary["cta"]["form
     onHash();
     window.addEventListener("hashchange", onHash);
     return () => window.removeEventListener("hashchange", onHash);
-  }, []);
+  }, [setType]);
 
   const done = state.status === "success";
 
@@ -158,7 +168,7 @@ export function LeadForm({ lang, t }: { lang: Locale; t: Dictionary["cta"]["form
                   >
                     {active && (
                       <motion.span
-                        layoutId="lead-tab"
+                        layoutId={`${uid}-tab`}
                         className="absolute inset-0 rounded-lg bg-white shadow-[0_2px_6px_rgba(11,27,63,0.1)]"
                         transition={{ duration: 0.3, ease: easeOut }}
                       />
@@ -175,21 +185,25 @@ export function LeadForm({ lang, t }: { lang: Locale; t: Dictionary["cta"]["form
             <div className="mt-5 flex flex-col gap-3.5">
               {type === "carrier" ? (
                 <>
-                  <Field name="company" {...f.company} autoComplete="organization" state={state} />
+                  <Field name="company" {...f.company} autoComplete="organization" state={state} idPrefix={uid} />
                   <div className="flex flex-col gap-3.5 sm:flex-row sm:gap-3">
-                    <Field name="usdot" {...f.usdot} state={state} />
-                    <Field name="driversNeeded" {...f.driversNeeded} options={driversNeededOptions} state={state} />
+                    <Field name="usdot" {...f.usdot} state={state} idPrefix={uid} />
+                    <Field name="driversNeeded" {...f.driversNeeded} options={driversNeededOptions} state={state} idPrefix={uid} />
                   </div>
-                  <Field name="email" {...f.workEmail} type="email" autoComplete="email" state={state} />
+                  <div className="flex flex-col gap-3.5 sm:flex-row sm:gap-3">
+                    <Field name="phone" {...f.phone} type="tel" autoComplete="tel" state={state} idPrefix={uid} />
+                    <Field name="email" {...f.workEmail} type="email" autoComplete="email" state={state} idPrefix={uid} />
+                  </div>
                 </>
               ) : (
                 <>
-                  <Field name="name" {...f.name} autoComplete="name" state={state} />
+                  <Field name="name" {...f.name} autoComplete="name" state={state} idPrefix={uid} />
                   <div className="flex flex-col gap-3.5 sm:flex-row sm:gap-3">
-                    <Field name="phone" {...f.phone} type="tel" autoComplete="tel" state={state} />
-                    <Field name="experience" {...f.experience} state={state} />
+                    <Field name="phone" {...f.phone} type="tel" autoComplete="tel" state={state} idPrefix={uid} />
+                    <Field name="experience" {...f.experience} state={state} idPrefix={uid} />
                   </div>
-                  <Field name="email" {...f.email} type="email" autoComplete="email" state={state} />
+                  <Field name="trailer" {...f.trailer} state={state} idPrefix={uid} />
+                  <Field name="email" {...f.email} type="email" autoComplete="email" state={state} idPrefix={uid} />
                 </>
               )}
             </div>

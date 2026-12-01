@@ -17,8 +17,8 @@ export const hours: string = "Mon–Fri, 8am–6pm CT";
 export const navLinks = [
   // One link for the carriers/drivers section: both cards sit side by side there
   { label: "Carriers & Drivers", href: "/#solutions" },
-  { label: "How It Works", href: "/#how-it-works" },
   { label: "Pricing", href: "/#pricing" },
+  { label: "Application Form", href: "/intake" },
   { label: "About", href: "/about" },
   { label: "FAQ", href: "/#faq" },
 ];
@@ -44,14 +44,12 @@ export const hero = {
   lead: "APG Solutions connects carriers with pre-screened, road-ready CDL drivers. No retainers, no monthly fees — just qualified drivers who show up and stay.",
   leadShort: "APG Solutions connects carriers with pre-screened, road-ready CDL drivers. No retainers, no monthly fees.",
   trust: ["$0 upfront", "No long contracts", "Retention-based payments"],
-  ctaCarrier: "Find Drivers →",
-  ctaDriver: "I'm a Driver — Apply",
 };
 
 export const stats = {
   label: "APG Solutions in numbers",
   items: [
-    { value: "2,500+", label: "CDL drivers placed", labelShort: "Drivers placed" },
+    { value: "3,500+", label: "CDL drivers placed", labelShort: "Drivers placed" },
     { value: "48", label: "States covered nationwide", labelShort: "States covered" },
     { value: "72 hrs", label: "Avg. time to first candidate", labelShort: "To first candidate" },
     { value: "$0", label: "Upfront or monthly retainer", labelShort: "Upfront retainer" },
@@ -63,7 +61,7 @@ export const problem = {
   title: "Empty seats cost you every single day.",
   lead: "Every parked truck is lost revenue. Traditional recruiters charge you whether they deliver or not — we don’t.",
   pains: [
-    { title: "Idle trucks", text: "Unseated trucks burn hundreds of dollars a day in lost loads and fixed costs." },
+    { title: "Idle trucks", text: "Unseated trucks that burn hundreds of dollars a day in lost loads and fixed costs." },
     { title: "Unqualified applicants", text: "Stacks of resumes that don’t meet your experience, MVR or equipment needs." },
     { title: "Expensive retainers", text: "Monthly fees that keep billing long after the results stop coming in." },
     { title: "Constant turnover", text: "Drivers who quit in week two — and you’ve already paid for the hire." },
@@ -95,11 +93,11 @@ export const benefits = {
   lead: "A recruiting partner that only wins when you do.",
   items: [
     { title: "Performance-based", text: "No placement, no invoice. Our incentives are 100% aligned with yours." },
-    { title: "Pre-screened drivers", text: "Every candidate is checked for CDL class, experience, MVR and equipment fit." },
+    { title: "Pre-screened drivers", text: "Every candidate is checked for CDL class, experience, MVR, and equipment fit." },
     { title: "Retention-based payments", text: "Fees are split across milestones, so you’re protected if a driver doesn’t stay." },
     { title: "Fast turnaround", text: "First qualified candidates typically land in your inbox within 72 hours." },
     { title: "No long contracts", text: "Scale up or pause anytime. No minimums, no lock-in, no surprises." },
-    { title: "Dedicated recruiter", text: "One point of contact who learns your fleet, lanes and culture." },
+    { title: "Dedicated recruiter", text: "One point of contact who learns your fleet, lanes, and culture." },
   ],
 };
 
@@ -107,7 +105,7 @@ export const howItWorks = {
   title: "From empty seat to driver hired.",
   lead: "Four simple steps. You stay in control the whole way.",
   steps: [
-    { title: "Tell us your needs", text: "Share lanes, equipment, pay and hiring criteria in a quick carrier review." },
+    { title: "Tell us your needs", text: "Share your lanes, equipment, pay, and hiring criteria in a quick carrier review." },
     { title: "We source & screen", text: "Our recruiters search our nationwide network and vet every candidate." },
     { title: "You interview & decide", text: "Talk with qualified drivers and hire only the ones you want." },
     { title: "Pay as they stay", text: "Flat fee per placement, tied to retention milestones you agree on upfront." },
@@ -178,15 +176,11 @@ export const faq = {
   items: [
     {
       q: "How does pay-per-driver recruiting work?",
-      a: "You tell us who you need, we source and screen candidates, and you only pay a flat fee once a driver you’ve hired actually starts.",
-    },
-    {
-      q: "What if a driver doesn’t stay?",
-      a: "Fees are tied to retention milestones agreed upfront, so you’re protected if a placement doesn’t work out.",
+      a: "Our recruiting process is straightforward. First, you fill out our intake form. If you’re looking to hire drivers, fill out the “I’m hiring drivers” form. If you’re a driver, complete the “I’m a driver” form. Next, we review your information and identify the best opportunities we have available for you. Then, an APG team member will reach out to you within 72 hours with leads that fit your needs. From there, we coordinate introductions, help move the hiring process forward, and stay involved until you find the right fit. We’re with you every step of the way until we get you the match that you’re looking for.",
     },
     { q: "Who makes the final hiring decision?", a: "You do. We present qualified candidates — you interview and decide." },
-    { q: "Is it really free for drivers?", a: "Yes. Drivers never pay to apply or get placed. Carriers cover the recruiting fee." },
-    { q: "How fast can I get candidates?", a: "Most carriers receive their first qualified candidates within 72 hours." },
+    { q: "Is it really free for drivers?", a: "Yes! Our drivers don’t pay any application or placement fees. The carriers cover the recruiting fee after drivers are placed." },
+    { q: "How fast can I get candidates?", a: "After the intake form is sent our way, we get started right away finding drivers that meet your needs. We’ll reach out to you within 72 hours with a list of qualified candidates for your review and assessment." },
     { q: "Which states do you cover?", a: "We recruit CDL drivers across all 48 contiguous states." },
   ],
 };
@@ -194,12 +188,14 @@ export const faq = {
 // Select options keep English values so the lead email reads the same whatever language the form was filled in
 export const cta = {
   title: "Ready to fill your empty seats?",
+  // Shown instead of title while the "I'm a driver" tab is open
+  titleDriver: "Ready to find a new opportunity?",
   lead: "Start your free carrier review today — no commitment required.",
   leadShort: "Free carrier review — no commitment.",
   checks: ["Free carrier review — no commitment", "Candidates in your inbox within 72 hours", "Pay only when a driver starts"],
   call: "Prefer to talk? Call",
   form: {
-    title: "Get matched in 48 hours",
+    title: "Get started here",
     lead: "Tell us who you are — it takes under 2 minutes.",
     // Driver details do go to matching carriers, so the note only promises "never sold" (see /privacy)
     privacy: "Your information is never sold.",
@@ -227,6 +223,18 @@ export const cta = {
           { value: "1 – 2 years", label: "1 – 2 years" },
           { value: "3 – 5 years", label: "3 – 5 years" },
           { value: "5+ years", label: "5+ years" },
+        ],
+      },
+      trailer: {
+        label: "Trailer type",
+        placeholder: "Select",
+        options: [
+          { value: "Dry van", label: "Dry van" },
+          { value: "Flatbed", label: "Flatbed" },
+          { value: "Reefer", label: "Reefer" },
+          { value: "RGN", label: "RGN" },
+          { value: "Tanker", label: "Tanker" },
+          { value: "Other", label: "Other" },
         ],
       },
       email: { label: "Email", placeholder: "you@email.com" },
@@ -266,7 +274,6 @@ export const footer = {
       links: [
         { label: "Find Drivers", href: "/#get-started" },
         { label: "Pricing", href: "/#pricing" },
-        { label: "How It Works", href: "/#how-it-works" },
         { label: "Carrier Review", href: "/#get-started", desktopOnly: true },
       ],
     },
@@ -286,7 +293,7 @@ export const footer = {
         { label: "About Us", href: "/about" },
         { label: "FAQ", href: "/#faq" },
         { label: "Contact", href: "/#get-started" },
-        { label: "Our Team", href: "/about#team" },
+        { label: "Our Team", href: "/#team" },
       ],
     },
   ],
@@ -335,9 +342,17 @@ export const about = {
   story: {
     title: "Recruiting that works the way trucking does.",
     paragraphs: [
-      "We started APG Solutions after watching carriers pay big retainers to recruiters who never filled a seat. Trucking runs on results, so our pricing does too: one flat fee per driver, tied to how long they stay.",
-      "Our team works out of Nashville and talks with drivers every day. We learn your lanes, equipment and culture, then send you people who fit, not a stack of resumes.",
+      "After watching carriers pay big retainers to recruiters who never filled a seat while qualified drivers struggled to find opportunities, we became determined to bridge that gap. At APG Solutions, we’ve built a platform that ties payment directly to successful placements. Until carriers receive a driver, no charges are sent out.",
+      "As a family-owned business based in Nashville, our model operates on constant, thoughtful communication. Once you complete our intake form, we get started right away, learning what your needs are and which drivers or carriers are best suited to meet those needs. After we’ve gotten a clear sense of your goals, we begin the search. We do not tolerate rude or unprofessional behavior and have created a rigorous vetting process to ensure that the drivers and carriers we present to you are qualified, reliable, and safe.",
+      "Since founding APG Solutions in 2021, we’ve successfully placed 3,500 drivers with over 80 different carriers nationwide. What separates us is that the drivers we hire have a very low turnover rate. For carriers, that means that once you’re placed with a driver, you can feel confident knowing that they’re there to stay. For drivers, that means that when you’re placed with a carrier, you’re stepping into a seat built for the long haul.",
+      "Join the growing network of carriers who’ve stopped paying for empty seats and started filling them with drivers who stay.",
     ],
   },
   photoAlt: "Semi-truck driving on a highway at dusk",
+};
+
+// Application form page (/intake): the same form section as the bottom of the home page. A concept for the client to review.
+export const intake = {
+  metaTitle: "Application Form",
+  metaDescription: "Hiring CDL drivers or looking for your next driving job? Fill out the APG Solutions application form and a recruiter will reach out.",
 };

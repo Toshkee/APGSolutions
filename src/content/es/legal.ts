@@ -35,8 +35,8 @@ export const privacy: LegalDoc = {
         "Solo recopilamos la información que usted decide darnos, además de los datos técnicos básicos necesarios para que el sitio funcione.",
       ],
       list: [
-        "Transportistas: nombre de la empresa, número USDOT o MC, cantidad de conductores que necesitan y correo electrónico de trabajo.",
-        "Conductores: nombre completo, número de teléfono, experiencia con CDL-A y correo electrónico.",
+        "Transportistas: nombre de la empresa, número USDOT o MC, cantidad de conductores que necesitan, número de teléfono y correo electrónico de trabajo.",
+        "Conductores: nombre completo, número de teléfono, experiencia con CDL-A, tipo de remolque y correo electrónico.",
         "Cualquier otra información que nos dé cuando nos llame o nos escriba por mensaje de texto o correo electrónico.",
         "Datos técnicos que nuestro proveedor de alojamiento web registra automáticamente, como la dirección IP, el tipo de navegador y las páginas visitadas. Estos datos se usan por motivos de seguridad y para mantener el sitio en funcionamiento.",
       ],

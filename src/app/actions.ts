@@ -23,12 +23,14 @@ const fieldsByType: Record<LeadType, { key: string; label: string; required?: Re
     { key: "company", label: "Company name", required: "company" },
     { key: "usdot", label: "USDOT / MC #" },
     { key: "driversNeeded", label: "Drivers needed" },
+    { key: "phone", label: "Phone", required: "phone" },
     { key: "email", label: "Work email", required: "workEmail", email: true },
   ],
   driver: [
     { key: "name", label: "Full name", required: "name" },
     { key: "phone", label: "Phone", required: "phone" },
     { key: "experience", label: "CDL-A experience" },
+    { key: "trailer", label: "Trailer type" },
     { key: "email", label: "Email", required: "email", email: true },
   ],
 };

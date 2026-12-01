@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { Reveal } from "@/components/Reveal";
-import { Team } from "@/components/apg/Team";
 import { SectionHeading, Svg } from "@/components/apg/ui";
 import { getDictionary } from "@/content";
 import { alternates, hasLocale } from "@/i18n";
@@ -20,7 +19,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/about">): 
 export default async function AboutPage({ params }: PageProps<"/[lang]/about">) {
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
-  const { about, team } = getDictionary(lang);
+  const { about } = getDictionary(lang);
 
   return (
     <main id="top">
@@ -72,7 +71,6 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/about">) 
         </div>
       </section>
 
-      <Team variant="full" lang={lang} t={team} />
     </main>
   );
 }

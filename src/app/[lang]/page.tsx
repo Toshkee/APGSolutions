@@ -6,7 +6,6 @@ import { Cta } from "@/components/apg/Cta";
 import { DriverTypes } from "@/components/apg/DriverTypes";
 import { Faq } from "@/components/apg/Faq";
 import { Hero } from "@/components/apg/Hero";
-import { HowItWorks } from "@/components/apg/HowItWorks";
 import { Pricing } from "@/components/apg/Pricing";
 import { Problem } from "@/components/apg/Problem";
 import { Stats } from "@/components/apg/Stats";
@@ -21,7 +20,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]">): Promis
   return { alternates: alternates(lang, "/") };
 }
 
-// Problem → who it's for → how it works → why us → where (US map) → price → people → questions → form
+// Problem → who it's for → why us → where (US map) → price → people → questions → form
 export default async function Home({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
@@ -29,12 +28,11 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
 
   return (
     <main id="top">
-      <Hero t={t.hero} />
+      <Hero lang={lang} t={t.hero} form={t.cta.form} />
       <Stats t={t.stats} />
       <DriverTypes t={t.driverTypes} />
       <Problem t={t.problem} />
       <TwoSides t={t.twoSides} />
-      <HowItWorks t={t.howItWorks} />
       <Benefits t={t.benefits} />
       <CoverageMap t={t.coverage} />
       <Pricing t={t.pricing} />

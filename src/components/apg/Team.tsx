@@ -54,12 +54,12 @@ function MemberCard({ m, withBio }: { m: Member; withBio: boolean }) {
 export function Team({ variant, lang, t: team }: { variant: "preview" | "full"; lang: Locale; t: Dictionary["team"] }) {
   const full = variant === "full";
   return (
-    <section id={full ? "team" : undefined} className={`${full ? "bg-surface py-16 lg:py-[110px]" : "pt-16 pb-4 lg:pt-[110px] lg:pb-6"}`}>
+    <section id="team" className={`${full ? "bg-surface py-16 lg:py-[110px]" : "pt-16 pb-4 lg:pt-[110px] lg:pb-6"}`}>
       <div className="container-apg">
         <Reveal className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
           <SectionHeading title={team.title} lead={team.lead} />
           {!full && (
-            <Link href={localePath(lang, "/about#team")} className="hidden shrink-0 text-base font-bold text-blue transition-colors hover:text-blue-hover lg:block">
+            <Link href={localePath(lang, "/about")} className="hidden shrink-0 text-base font-bold text-blue transition-colors hover:text-blue-hover lg:block">
               {team.previewCta}
             </Link>
           )}
@@ -75,7 +75,7 @@ export function Team({ variant, lang, t: team }: { variant: "preview" | "full"; 
         </ul>
         {/* phones: py + smaller margins give a 44px tall tap area while the text stays where it was */}
         {!full && (
-          <Link href={localePath(lang, "/about#team")} className="mt-3.5 -mb-2.5 inline-block py-2.5 text-base font-bold text-blue lg:hidden">
+          <Link href={localePath(lang, "/about")} className="mt-3.5 -mb-2.5 inline-block py-2.5 text-base font-bold text-blue lg:hidden">
             {team.previewCta}
           </Link>
         )}

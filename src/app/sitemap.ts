@@ -5,6 +5,7 @@ import { alternates, locales, localePath } from "@/i18n";
 const pages: { path: string; changeFrequency: "monthly" | "yearly"; priority: number }[] = [
   { path: "/", changeFrequency: "monthly", priority: 1 },
   { path: "/about", changeFrequency: "monthly", priority: 0.8 },
+  { path: "/intake", changeFrequency: "monthly", priority: 0.8 },
   { path: "/privacy", changeFrequency: "yearly", priority: 0.3 },
   { path: "/terms", changeFrequency: "yearly", priority: 0.3 },
 ];

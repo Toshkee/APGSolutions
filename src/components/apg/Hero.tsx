@@ -1,9 +1,13 @@
 "use client";
 
+import { useState } from "react";
 import { motion, type Variants } from "motion/react";
+import type { LeadType } from "@/app/actions";
 import type { Dictionary } from "@/content";
+import type { Locale } from "@/i18n";
 import { easeOut } from "../Reveal";
-import { Button, CheckItem, Svg } from "./ui";
+import { LeadForm } from "./LeadForm";
+import { CheckItem, Svg } from "./ui";
 
 const container: Variants = { hidden: {}, show: { transition: { staggerChildren: 0.1, delayChildren: 0.15 } } };
 const rise: Variants = {
@@ -11,7 +15,12 @@ const rise: Variants = {
   show: { opacity: 1, y: 0, transition: { duration: 0.8, ease: easeOut } },
 };
 
-export function Hero({ t: hero }: { t: Dictionary["hero"] }) {
+type HeroProps = { lang: Locale; t: Dictionary["hero"]; form: Dictionary["cta"]["form"] };
+
+export function Hero({ lang, t: hero, form }: HeroProps) {
+  // Same lead form as the bottom section, with its own tab state
+  const [type, setType] = useState<LeadType>("carrier");
+
   // Desktop: at least one full screen tall, so nothing white peeks in under it on first load
   return (
     <section className="relative overflow-hidden bg-deep lg:flex lg:min-h-[max(calc(780px+var(--nav-h)),100svh)] lg:items-center lg:bg-navy">
@@ -42,8 +51,9 @@ export function Hero({ t: hero }: { t: Dictionary["hero"] }) {
         <div className="absolute inset-0 hidden bg-[linear-gradient(180deg,rgba(11,27,63,0)_0%,rgba(11,27,63,0)_55%,rgba(11,27,63,0.85)_85%,#0b1b3f_100%),linear-gradient(90deg,rgba(6,18,50,0.97)_0%,rgba(10,31,85,0.85)_40%,rgba(11,36,99,0.3)_62%,rgba(11,36,99,0.05)_100%)] lg:block" />
       </div>
 
-      <div className="container-apg relative pt-2 pb-14 lg:pt-[calc(96px+var(--nav-h))] lg:pb-[120px]">
-        <motion.div variants={container} initial="hidden" animate="show" className="flex max-w-[660px] flex-col items-start">
+      {/* Desktop: headline on the left, lead form on the right. Phones: form under the headline */}
+      <div className="container-apg relative pt-2 pb-14 lg:flex lg:items-center lg:justify-between lg:gap-12 lg:pt-[calc(64px+var(--nav-h))] lg:pb-[100px]">
+        <motion.div variants={container} initial="hidden" animate="show" className="flex max-w-[660px] flex-col items-start lg:min-w-0 lg:flex-1">
           <motion.p
             variants={rise}
             className="flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-[7px] text-[12.5px] font-semibold text-white backdrop-blur-sm lg:gap-2.5 lg:px-4 lg:py-[9px] lg:text-sm"
@@ -56,7 +66,7 @@ export function Hero({ t: hero }: { t: Dictionary["hero"] }) {
 
           <motion.h1
             variants={rise}
-            className="display mt-[18px] text-[42px] leading-[0.98] text-white [text-wrap:wrap] lg:mt-[26px] lg:text-[76px] lg:tracking-[-0.5px]"
+            className="display mt-[18px] text-[42px] leading-[0.98] text-white [text-wrap:wrap] lg:mt-[26px] lg:text-[58px] lg:tracking-[-0.5px] xl:text-[68px]"
           >
             {hero.title}
             {/* marker highlight sweeps in behind the accent words once the headline has risen (globals.css .marker) */}
@@ -71,18 +81,9 @@ export function Hero({ t: hero }: { t: Dictionary["hero"] }) {
             <span className="hidden lg:inline">{hero.lead}</span>
           </motion.p>
 
-          <motion.div variants={rise} className="mt-7 flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:gap-3.5 lg:mt-[38px]">
-            <Button href="#get-started" className="btn-shine-auto">
-              {hero.ctaCarrier}
-            </Button>
-            <Button href="#apply" variant="outline">
-              {hero.ctaDriver}
-            </Button>
-          </motion.div>
-
           <motion.div
             variants={rise}
-            className="mt-6 flex flex-col gap-2.5 text-on-dark lg:mt-[38px] lg:flex-row lg:gap-[22px]"
+            className="mt-6 flex flex-col gap-2.5 text-on-dark lg:mt-[38px] lg:flex-row lg:flex-wrap lg:gap-x-[22px]"
           >
             {hero.trust.map((t) => (
               <CheckItem key={t} tone="dark">
@@ -90,6 +91,15 @@ export function Hero({ t: hero }: { t: Dictionary["hero"] }) {
               </CheckItem>
             ))}
           </motion.div>
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.45, ease: easeOut }}
+          className="mt-8 lg:mt-0"
+        >
+          <LeadForm lang={lang} t={form} type={type} setType={setType} />
         </motion.div>
       </div>
     </section>

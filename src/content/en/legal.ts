@@ -45,8 +45,8 @@ export const privacy: LegalDoc = {
       heading: "Information we collect",
       paragraphs: ["We only collect what you choose to give us, plus basic technical data needed to run the site."],
       list: [
-        "Carriers: company name, USDOT or MC number, number of drivers needed and work email.",
-        "Drivers: full name, phone number, CDL-A experience and email.",
+        "Carriers: company name, USDOT or MC number, number of drivers needed, phone number and work email.",
+        "Drivers: full name, phone number, CDL-A experience, trailer type and email.",
         "Anything else you tell us when you call, text or email us.",
         "Technical data our hosting provider records automatically, such as IP address, browser type and pages visited, used for security and to keep the site working.",
       ],
