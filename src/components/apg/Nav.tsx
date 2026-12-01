@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
@@ -40,6 +40,24 @@ export function Nav({ lang, links, t }: NavProps) {
     </Link>
   );
 
+  // On the home page the logo scrolls back to the top every time. A plain "/#top" link does nothing once the
+  // address already ends in "#top", so scroll by hand (smooth, or instant with reduced motion via the CSS setting).
+  // With the phone menu open, wait until it has closed: its height animation puts the old scroll position back.
+  const scrollTopAfterClose = useRef(false);
+  const onLogoClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    setOpen(false);
+    if (basePath(pathname) !== "/" || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+    e.preventDefault();
+    window.history.replaceState(window.history.state, "", to("/"));
+    if (open) scrollTopAfterClose.current = true;
+    else window.scrollTo({ top: 0 });
+  };
+  const onMenuClosed = () => {
+    if (!scrollTopAfterClose.current) return;
+    scrollTopAfterClose.current = false;
+    window.scrollTo({ top: 0 });
+  };
+
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
@@ -52,7 +70,7 @@ export function Nav({ lang, links, t }: NavProps) {
       className="fixed inset-x-0 top-0 z-50 border-b border-line-soft bg-white pt-[env(safe-area-inset-top)] text-navy shadow-[0_8px_30px_-18px_rgba(11,27,63,0.35)]"
     >
       <div className="container-apg flex h-(--nav-h) items-center justify-between gap-6">
-        <Link href={to("/#top")} aria-label={t.homeLabel} onClick={() => setOpen(false)} className="shrink-0">
+        <Link href={to("/#top")} aria-label={t.homeLabel} onClick={onLogoClick} className="shrink-0">
           <Logo priority className="w-[110px] lg:w-[150px]" />
         </Link>
 
@@ -108,7 +126,7 @@ export function Nav({ lang, links, t }: NavProps) {
         </div>
       </div>
 
-      <AnimatePresence>
+      <AnimatePresence onExitComplete={onMenuClosed}>
         {open && (
           <motion.nav
             id="mobile-menu"
